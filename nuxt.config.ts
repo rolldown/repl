@@ -12,21 +12,12 @@ const crossOriginHeaders = {
 
 export default defineNuxtConfig({
   ssr: false,
-  modules: [
-    '@unocss/nuxt',
-    '@vueuse/nuxt',
-    '@nuxtjs/plausible',
-    'nuxt-explicit-imports',
-  ],
+  modules: ['@unocss/nuxt', '@vueuse/nuxt', 'nuxt-explicit-imports'],
   future: {
     compatibilityVersion: 5,
   },
   explicitImports: {
     mode: 'strict',
-  },
-  plausible: {
-    domain: 'repl.rolldown.rs',
-    apiHost: 'https://evt.sxzz.dev',
   },
   vite: {
     resolve: {
