@@ -33,6 +33,9 @@ const { data, status, error, refresh } = useAsyncData(
   async (): Promise<TransformResult | undefined> => {
     if (!currentVersion.value) return
 
+    // eslint-disable-next-line no-console
+    console.groupCollapsed('Rolldown Build')
+
     let version = currentVersion.value
     if (version === 'latest') {
       version = rolldownVersions.value?.latest || 'latest'
@@ -134,6 +137,9 @@ const { data, status, error, refresh } = useAsyncData(
     } finally {
       loadingPhase.value = null
       timeCost.value = Math.round(performance.now() - startTime)
+
+      // eslint-disable-next-line no-console
+      console.groupEnd()
     }
   },
   { server: false, deep: false },

@@ -85,10 +85,7 @@ export async function build(
     plugins: [moduleGraphPlugin, ...(config?.plugins || [])],
     ...config,
   }
-  const outputOptions: OutputOptions = {
-    format: 'esm',
-    ...config?.output,
-  }
+  const outputOptions: OutputOptions = config?.output || {}
   console.info('Rolldown input options', inputOptions)
   console.info('Rolldown output options', outputOptions)
   const bundle = await core.rolldown(inputOptions)
