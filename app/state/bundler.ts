@@ -7,6 +7,8 @@ export const configTemplate = `import { defineConfig } from 'rolldown'
 export default defineConfig({
   input: import.meta.input, // the files selected by the button on each tab
   // options
+  // ...
+  
 })
 `
 export const tsconfigTemplate = `{

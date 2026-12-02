@@ -19,7 +19,9 @@ export function setupLanguages() {
     module: monaco.typescript.ModuleKind.ESNext,
     allowNonTsExtensions: true,
     allowImportingTsExtensions: true,
-    moduleResolution: monaco.typescript.ModuleResolutionKind.NodeJs,
+    // `Bundler` is missing from Monaco's enum, but its TypeScript worker
+    // supports it.
+    moduleResolution: 100 as monaco.typescript.ModuleResolutionKind,
     noEmit: true,
     esModuleInterop: true,
     jsx: monaco.typescript.JsxEmit.Preserve,

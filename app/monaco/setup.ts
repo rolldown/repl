@@ -13,6 +13,7 @@ import { shikiLangs } from '~/composables/shiki'
 import { setupFormatter } from './formatter'
 import { setupLanguages } from './languages'
 import { ensureFileModel, syncFileModels } from './models'
+import { syncTypes } from './types'
 
 // eslint-disable-next-line unicorn/no-global-object-property-assignment -- Monaco reads its workers from this global
 globalThis.MonacoEnvironment = {
@@ -49,6 +50,7 @@ export function setupMonaco() {
   setupLanguages()
   setupFormatter()
   syncFileModels()
+  syncTypes()
 
   return { ...monaco, ensureFileModel }
 }

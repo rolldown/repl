@@ -35,7 +35,7 @@ Run lint, typecheck and build before finishing a change. There is no test suite,
 
 - Monaco must stay out of the initial page load. Get it with `loadMonaco()` from `~/monaco`; outside `app/monaco/`, only `import type` from `monaco-editor`.
 - Source files in `app/state/` are plain data. `app/monaco/models.ts` keeps the editor models in sync with them.
-- There is no automatic type acquisition, so imports of packages have no types in the editor.
+- `app/monaco/types.ts` registers package types: `rolldown` for the selected version, and the installed `package.json` dependencies (falling back to `@types/*`).
 
 ## Runtime constraints
 
