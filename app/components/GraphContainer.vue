@@ -83,8 +83,8 @@ watch(
 </script>
 
 <template>
-  <div h-full flex flex-col>
-    <div flex items-center border-b border-base>
+  <div class="h-full flex flex-col">
+    <div class="flex items-center border-b border-base">
       <button
         class="graph-tab"
         :class="activeTab === 'module' && 'tab-active'"
@@ -100,27 +100,23 @@ watch(
         Chunk Graph
       </button>
 
-      <div ml-auto flex items-center gap1 pr2>
+      <div class="ml-auto flex items-center gap1 pr2">
         <button class="zoom-btn" title="Zoom out" @click="zoomOut">
-          <div i-ph:magnifying-glass-minus />
+          <div class="i-ph:magnifying-glass-minus" />
         </button>
         <span class="zoom-level">{{ scalePercent }}</span>
         <button class="zoom-btn" title="Zoom in" @click="zoomIn">
-          <div i-ph:magnifying-glass-plus />
+          <div class="i-ph:magnifying-glass-plus" />
         </button>
         <button class="zoom-btn" title="Reset zoom" @click="reset">
-          <div i-ph:arrows-in />
+          <div class="i-ph:arrows-in" />
         </button>
       </div>
     </div>
 
     <div
       ref="containerRef"
-      relative
-      min-h-0
-      w-full
-      flex-1
-      overflow-hidden
+      class="relative min-h-0 w-full flex-1 overflow-hidden"
       :class="isDragging ? 'cursor-grabbing' : 'cursor-grab'"
       @mousedown="onMouseDown"
     >
@@ -128,8 +124,8 @@ watch(
 
       <!-- Error Message -->
       <div v-else-if="mermaidError || renderError" class="error-state">
-        <div i-ph:warning text-6xl text-red op60 />
-        <div mt4 text-secondary>
+        <div class="i-ph:warning text-6xl text-red op60" />
+        <div class="mt4 text-secondary">
           {{ mermaidError || renderError }}
         </div>
       </div>
@@ -137,18 +133,18 @@ watch(
       <!-- Zoomable content -->
       <div
         v-else
-        class="zoom-content"
+        class="zoom-content p4"
         :style="{ transform, transformOrigin: '0 0' }"
-        p4
       >
         <!-- Module Graph View -->
         <div
           v-if="activeTab === 'module'"
-          class="graph-container"
-          flex="~ col"
-          items-center
+          class="graph-container flex flex-col items-center"
         >
-          <div v-if="stats.modules > 0" mb4 w-full text-sm text-secondary>
+          <div
+            v-if="stats.modules > 0"
+            class="mb4 w-full text-sm text-secondary"
+          >
             <div>{{ stats.modules }} modules, {{ stats.entries }} entries</div>
           </div>
 
@@ -158,23 +154,24 @@ watch(
             v-html="moduleGraphSvg"
           />
           <div v-else-if="!mermaidLoaded" class="empty-state">
-            <div i-ph:graph text-6xl text-secondary op40 />
-            <div mt4 text-secondary>Loading Mermaid...</div>
+            <div class="i-ph:graph text-6xl text-secondary op40" />
+            <div class="mt4 text-secondary">Loading Mermaid...</div>
           </div>
           <div v-else class="empty-state">
-            <div i-ph:graph text-6xl text-secondary op40 />
-            <div mt4 text-secondary>No module graph data available</div>
+            <div class="i-ph:graph text-6xl text-secondary op40" />
+            <div class="mt4 text-secondary">No module graph data available</div>
           </div>
         </div>
 
         <!-- Chunk Graph View -->
         <div
           v-else-if="activeTab === 'chunk'"
-          class="graph-container"
-          flex="~ col"
-          items-center
+          class="graph-container flex flex-col items-center"
         >
-          <div v-if="stats.chunks > 0" mb4 w-full text-sm text-secondary>
+          <div
+            v-if="stats.chunks > 0"
+            class="mb4 w-full text-sm text-secondary"
+          >
             <div>{{ stats.chunks }} chunks</div>
           </div>
 
@@ -184,12 +181,12 @@ watch(
             v-html="chunkGraphSvg"
           />
           <div v-else-if="!mermaidLoaded" class="empty-state">
-            <div i-ph:graph text-6xl text-secondary op40 />
-            <div mt4 text-secondary>Loading Mermaid...</div>
+            <div class="i-ph:graph text-6xl text-secondary op40" />
+            <div class="mt4 text-secondary">Loading Mermaid...</div>
           </div>
           <div v-else class="empty-state">
-            <div i-ph:graph text-6xl text-secondary op40 />
-            <div mt4 text-secondary>No chunk graph data available</div>
+            <div class="i-ph:graph text-6xl text-secondary op40" />
+            <div class="mt4 text-secondary">No chunk graph data available</div>
           </div>
         </div>
       </div>
@@ -290,7 +287,7 @@ watch(
   color: #dc2626;
 }
 
-:global(.dark) .error-state {
+.dark .error-state {
   color: #f87171;
 }
 </style>

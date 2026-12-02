@@ -88,65 +88,35 @@ async function handleOpenInStackBlitz() {
 
 <template>
   <nav
-    class="navbar"
-    flex="~ wrap"
-    relative
-    z-20
-    items-center
-    justify-between
-    gap2
-    border-b
-    border-base
-    bg-base
-    px3
-    py2
+    class="navbar relative z-20 flex flex-wrap items-center justify-between gap2 border-b border-base bg-base px3 py2"
   >
-    <div flex="~ gap3" items-center>
-      <img :src="isDark ? '/rolldown-light.svg' : '/rolldown-dark.svg'" h5 />
-      <h1 text-base font-600 tracking-tight>Rolldown REPL</h1>
+    <div class="flex items-center flex-gap3">
+      <img
+        :src="isDark ? '/rolldown-light.svg' : '/rolldown-dark.svg'"
+        class="h5"
+      />
+      <h1 class="text-base font-600 tracking-tight">Rolldown REPL</h1>
     </div>
 
-    <div flex items-center gap0.5>
+    <div class="flex items-center gap0.5">
       <NpmStatus />
 
       <div
         v-if="timeCost != null"
-        class="time-badge"
-        mr1
-        inline-flex
-        items-center
-        gap1
-        rounded-sm
-        bg-mute
-        px2
-        py0.5
-        text-3
-        text-secondary
-        font-mono
+        class="time-badge mr1 inline-flex items-center gap1 rounded-sm bg-mute px2 py0.5 text-3 text-secondary font-mono"
         title="Time Cost"
       >
-        <div i-ri:time-line text-xs />
+        <div class="i-ri:time-line text-xs" />
         <span>{{ timeCost }}ms</span>
       </div>
 
-      <button title="Select Commit" nav-button @click="selectCommit">
-        <div i-ri:git-commit-line />
+      <button title="Select Commit" class="nav-button" @click="selectCommit">
+        <div class="i-ri:git-commit-line" />
       </button>
 
       <select
         v-model="currentVersion"
-        class="version-select"
-        mx1
-        max-w-40
-        cursor-pointer
-        border
-        border-base
-        rounded-1.5
-        bg-soft
-        px2
-        py1
-        text-3.25
-        text-base
+        class="version-select mx1 max-w-40 cursor-pointer border border-base rounded-1.5 bg-soft px2 py1 text-3.25 text-base"
       >
         <option
           v-if="currentVersion.startsWith('git@')"
@@ -164,48 +134,48 @@ async function handleOpenInStackBlitz() {
         </option>
       </select>
 
-      <button title="Reset State" nav-button @click="resetState">
-        <div i-ri:refresh-line />
+      <button title="Reset State" class="nav-button" @click="resetState">
+        <div class="i-ri:refresh-line" />
       </button>
 
-      <div nav-divider />
+      <div class="nav-divider" />
 
       <button
         title="Open in StackBlitz"
-        nav-button
+        class="nav-button"
         @click="handleOpenInStackBlitz"
       >
-        <div i-vscode-icons:file-type-stackblitz scale-110 />
+        <div class="i-vscode-icons:file-type-stackblitz scale-110" />
       </button>
 
       <button
         title="Download Project"
-        nav-button
+        class="nav-button"
         @click="handleDownloadProject"
       >
-        <div i-ri:download-line />
+        <div class="i-ri:download-line" />
       </button>
 
-      <div nav-divider />
+      <div class="nav-divider" />
 
-      <button title="Toggle Dark Mode" nav-button @click="toggleDark">
-        <div i-ri:sun-line dark:i-ri:moon-line />
+      <button title="Toggle Dark Mode" class="nav-button" @click="toggleDark">
+        <div class="i-ri:sun-line dark:i-ri:moon-line" />
       </button>
       <a
         href="https://rolldown.rs/"
         target="_blank"
         title="Documentation"
-        nav-button
+        class="nav-button"
       >
-        <div i-ri:book-open-line />
+        <div class="i-ri:book-open-line" />
       </a>
       <a
         href="https://github.com/rolldown/repl"
         target="_blank"
         title="GitHub"
-        nav-button
+        class="nav-button"
       >
-        <div i-ri:github-line />
+        <div class="i-ri:github-line" />
       </a>
     </div>
   </nav>

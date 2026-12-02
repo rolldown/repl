@@ -74,13 +74,11 @@ function setEntry(name: string) {
 </script>
 
 <template>
-  <div flex="~ col">
+  <div class="flex flex-col">
     <Tabs
       v-model="activeFile"
       :tabs
-      h-full
-      min-h-0
-      w-full
+      class="h-full min-h-0 w-full"
       @add-tab="addTab"
       @rename-tab="renameTab"
       @remove-tab="removeTab"
@@ -90,9 +88,7 @@ function setEntry(name: string) {
         <CodeEditor
           :model-value="files.get(value)!.code"
           :path="value"
-          h-full
-          min-h-0
-          w-full
+          class="h-full min-h-0 w-full"
           @update:model-value="updateCode(value, $event)"
         />
       </template>
@@ -100,40 +96,28 @@ function setEntry(name: string) {
       <template #tab-prefix="{ value }">
         <div
           v-if="value === 'package.json'"
-          i-vscode-icons:file-type-node
-          h-3.5
+          class="i-vscode-icons:file-type-node h-3.5"
           title="Package JSON"
         />
         <div
           v-else-if="value.startsWith('tsconfig.') && value.endsWith('.json')"
-          i-vscode-icons:file-type-tsconfig
-          h-3.5
+          class="i-vscode-icons:file-type-tsconfig h-3.5"
           title="TypeScript Config"
         />
         <img
           v-else-if="CONFIG_FILES.includes(value)"
           src="/rolldown-bracketless.svg"
-          h-3.5
+          class="h-3.5"
           title="Config File"
         />
         <button
           v-else
           title="Toggle Entry"
-          class="entry-toggle"
-          mr0.5
-          flex
-          flex-center
-          rounded-full
-          p0.5
-          text-3.25
-          text-secondary
-          op60
-          transition-all
-          duration-150
+          class="entry-toggle mr0.5 flex flex-center rounded-full p0.5 text-3.25 text-secondary op60 transition-all duration-150"
           :class="files.get(value)?.isEntry && 'entry-active'"
           @click="setEntry(value)"
         >
-          <div title="Toggle Entry" i-ph:house-line-duotone />
+          <div title="Toggle Entry" class="i-ph:house-line-duotone" />
         </button>
       </template>
     </Tabs>

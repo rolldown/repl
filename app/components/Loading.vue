@@ -5,11 +5,11 @@ const { text = 'Loading' } = defineProps<{
 </script>
 
 <template>
-  <div flex="~ col center" h-full w-full gap3>
-    <div relative h8 w8>
+  <div class="h-full w-full flex flex-col flex-center gap3">
+    <div class="relative h8 w8">
       <div class="spinner-ring" />
     </div>
-    <span text-3.25 text-secondary tracking-wide>{{ text }}</span>
+    <span class="text-3.25 text-secondary tracking-wide">{{ text }}</span>
   </div>
 </template>
 

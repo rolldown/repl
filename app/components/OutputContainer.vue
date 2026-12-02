@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useDebounce, useEventListener } from '@vueuse/core'
+import { refDebounced, useEventListener } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
 import CodeEditor from '~/components/CodeEditor.vue'
 import Loading from '~/components/Loading.vue'
@@ -194,7 +194,8 @@ watch(status, (newStatus) => {
 })
 
 const isLoading = computed(() => status.value === 'pending')
-const isLoadingDebounced = useDebounce(isLoading, 100)
+const isLoadingDebounced = refDebounced(isLoading, 100)
+const showLoading = computed(() => isLoading.value && isLoadingDebounced.value)
 
 const tabs = computed(() => Object.keys(data.value?.output || {}))
 const activeOutputTab = ref<string>()
@@ -243,31 +244,21 @@ const sourcemapLinks = computed(() => {
 </script>
 
 <template>
-  <div h-full flex flex-col>
+  <div class="h-full flex flex-col">
     <Loading
-      v-if="isLoading && isLoadingDebounced"
+      v-if="showLoading"
       :text="loadingPhase === 'bundling' ? 'Bundling' : 'Loading Rolldown'"
     />
     <div
       v-if="status === 'error'"
-      class="error-output"
-      m2
-      overflow-auto
-      rounded-1.5
-      p3
-      text-3.25
+      class="error-output m2 overflow-auto rounded-1.5 p3 text-3.25"
     >
       <LogViewer v-if="error?.message" :source="error.message" />
-      <pre v-if="errorStack" mt4 font-mono v-text="errorStack" />
+      <pre v-if="errorStack" class="mt4 font-mono" v-text="errorStack" />
     </div>
     <div
       v-if="napiWorkerError"
-      class="error-output"
-      m2
-      overflow-auto
-      rounded-1.5
-      p3
-      text-3.25
+      class="error-output m2 overflow-auto rounded-1.5 p3 text-3.25"
     >
       <LogViewer
         v-if="napiWorkerError.message"
@@ -275,60 +266,41 @@ const sourcemapLinks = computed(() => {
       />
       <pre
         v-if="napiWorkerError.stack"
-        mt4
-        font-mono
+        class="mt4 font-mono"
         v-text="napiWorkerError.stack"
       />
     </div>
     <Tabs
-      v-else-if="status === 'success' || status === 'pending'"
+      v-else-if="data && (status === 'success' || status === 'pending')"
+      v-show="!showLoading"
       v-slot="{ value }"
       v-model="activeOutputTab"
       :tabs
       readonly
-      min-h-0
-      w-full
-      flex-1
+      class="min-h-0 w-full flex-1"
     >
-      <div min-h-0 w-full flex flex-1 flex-col>
+      <div class="min-h-0 w-full flex flex-1 flex-col">
         <CodeEditor
           :model-value="data?.output[value] || ''"
           language="javascript"
           readonly
-          min-h-0
-          w-full
-          flex-1
+          class="min-h-0 w-full flex-1"
         />
         <a
           v-if="sourcemapLinks[value]"
-          class="sourcemap-link"
-          mx3
-          my2
-          inline-flex
-          items-center
-          gap1
-          text-3.25
-          text-secondary
+          class="sourcemap-link mx3 my2 inline-flex items-center gap1 text-3.25 text-secondary"
           :href="sourcemapLinks[value]"
           target="_blank"
           rel="noopener"
         >
           <span>Visualize source map</span>
-          <div i-ri:arrow-right-up-line />
+          <div class="i-ri:arrow-right-up-line" />
         </a>
       </div>
     </Tabs>
     <div
       v-if="status === 'success' && data?.warnings?.length"
-      class="warnings-output"
-      max-h="50%"
-      overflow-y-auto
-      border-t
-      border-base
-      px3
-      py2
-      pb4
-      text-3.25
+      class="warnings-output max-h-50% overflow-y-auto border-t border-base px3 py2 pb4 text-3.25"
     >
       <LogViewer
         v-for="(warning, i) in data.warnings"
@@ -346,7 +318,7 @@ const sourcemapLinks = computed(() => {
   border: 1px solid rgba(220, 38, 38, 0.1);
 }
 
-:global(.dark) .error-output {
+.dark .error-output {
   background: rgba(220, 38, 38, 0.08);
   border-color: rgba(220, 38, 38, 0.15);
   color: #f87171;
@@ -369,7 +341,7 @@ const sourcemapLinks = computed(() => {
   color: #ca8a04;
 }
 
-:global(.dark) .warnings-output {
+.dark .warnings-output {
   color: #facc15;
 }
 </style>

@@ -7,20 +7,12 @@ import { installProgress } from '~/state/npm'
     v-if="
       installProgress.status !== 'idle' && installProgress.status !== 'done'
     "
-    class="npm-badge"
-    mr1
-    inline-flex
-    items-center
-    gap1
-    rounded-sm
-    px2
-    py0.5
-    text-3
-    font-mono
+    :class="installProgress.status === 'error' && 'npm-badge-error'"
+    class="npm-badge mr1 inline-flex items-center gap1 rounded-sm px2 py0.5 text-3 font-mono"
   >
     <template v-if="installProgress.status === 'error'">
-      <div i-ri:error-warning-line text-xs />
-      <span max-w-40 truncate>{{ installProgress.error }}</span>
+      <div class="i-ri:error-warning-line text-xs" />
+      <span class="max-w-40 truncate">{{ installProgress.error }}</span>
     </template>
     <template v-else>
       <div class="npm-spinner" />
@@ -44,12 +36,12 @@ import { installProgress } from '~/state/npm'
   color: var(--c-text-secondary);
 }
 
-.npm-badge:has(.i-ri-error-warning-line) {
+.npm-badge-error {
   color: #dc2626;
   background: rgba(220, 38, 38, 0.08);
 }
 
-:global(.dark) .npm-badge:has(.i-ri-error-warning-line) {
+.dark .npm-badge-error {
   color: #f87171;
   background: rgba(220, 38, 38, 0.12);
 }

@@ -8,47 +8,23 @@ import { openFreshRepl, urlStateError } from './state/url-error'
 
 <template>
   <Suspense>
-    <main flex="~ col" bg-base text-base lg:h-screen>
+    <main class="flex flex-col bg-base text-base lg:h-screen">
       <div
         v-if="urlStateError"
-        flex="~ col"
-        min-h-screen
-        items-center
-        justify-center
-        px4
-        py8
+        class="min-h-screen flex flex-col items-center justify-center px4 py8"
       >
         <div
-          flex="~ col"
-          max-w-120
-          items-center
-          gap4
-          border
-          border-base
-          rounded-3
-          bg-soft
-          px6
-          py8
-          text-center
-          shadow-sm
+          class="max-w-120 flex flex-col items-center gap4 border border-base rounded-3 bg-soft px6 py8 text-center shadow-sm"
         >
-          <img src="/rolldown-bracketless.svg" h10 w10 alt="Rolldown" />
-          <div flex="~ col" gap2>
-            <p text-sm text-secondary>Unable to load this REPL</p>
-            <h1 text-2xl font-700>Malformed Rolldown REPL URL</h1>
-            <p text-sm text-secondary>{{ urlStateError }}</p>
+          <img src="/rolldown-bracketless.svg" class="h10 w10" alt="Rolldown" />
+          <div class="flex flex-col gap2">
+            <p class="text-sm text-secondary">Unable to load this REPL</p>
+            <h1 class="text-2xl font-700">Malformed Rolldown REPL URL</h1>
+            <p class="text-sm text-secondary">{{ urlStateError }}</p>
           </div>
 
           <button
-            bg-primary
-            rounded-2
-            px4
-            py2
-            text-sm
-            text-white
-            font-600
-            transition-opacity
-            hover:opacity-90
+            class="rounded-2 bg-$c-accent px4 py2 text-sm text-white font-600 transition-opacity hover:opacity-90"
             @click="openFreshRepl"
           >
             Open fresh REPL
@@ -58,16 +34,16 @@ import { openFreshRepl, urlStateError } from './state/url-error'
 
       <template v-else>
         <Navbar />
-        <div min-h-0 flex flex-1 flex-col lg:flex-row>
-          <InputContainer min-w-0 flex-1 />
+        <div class="min-h-0 flex flex-1 flex-col lg:flex-row">
+          <InputContainer class="min-w-0 flex-1" />
           <div class="panel-divider" />
-          <OutputView min-w-0 flex-1 />
+          <OutputView class="min-w-0 flex-1" />
         </div>
       </template>
     </main>
 
     <template #fallback>
-      <div h-100vh>
+      <div class="h-100vh">
         <Loading />
       </div>
     </template>

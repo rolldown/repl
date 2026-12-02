@@ -29,7 +29,7 @@ Run lint, typecheck and build before finishing a change. There is no test suite,
 - Nuxt runs with `compatibilityVersion: 5`.
 - Auto-imports are off (`nuxt-explicit-imports` in `strict` mode). Import everything explicitly, components included. In `server/`, import from `h3`, `nitropack/runtime` and `#server/utils/*`.
 - Static head tags belong in `app.head` in `nuxt.config.ts`.
-- Styling uses UnoCSS attributify mode; shortcuts are in `uno.config.ts`.
+- Styling uses UnoCSS utilities in `class`. Shortcuts and web fonts are in `uno.config.ts`.
 
 ## Monaco
 

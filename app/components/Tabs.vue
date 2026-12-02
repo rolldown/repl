@@ -131,21 +131,17 @@ function onDragEnd() {
 </script>
 
 <template>
-  <div flex="~ col" gap2>
-    <div flex items-center border-b border-base>
+  <div class="flex flex-col gap2">
+    <div class="flex items-center border-b border-base">
       <div
         ref="tabsRef"
-        flex
-        flex-nowrap
-        overflow-x-auto
-        class="tabs"
+        class="tabs flex flex-nowrap overflow-x-auto"
         @wheel.prevent="horizontalScroll"
       >
         <div
           v-for="(name, index) of tabs"
           :key="name"
-          class="tab-item"
-          group
+          class="tab-item group"
           :draggable="!readonly"
           :class="[
             active === name && 'tab-active',
@@ -168,21 +164,14 @@ function onDragEnd() {
             v-if="renamingTab === name"
             ref="rename-input"
             v-model="renameInput"
-            rounded-none
-            border-none
-            bg-transparent
-            p0
-            text-3.25
-            color-inherit
-            font-inherit
-            outline-none
+            class="rounded-none border-none bg-transparent p0 text-3.25 color-inherit font-inherit outline-none"
             style="field-sizing: content"
             spellcheck="false"
             @keydown.enter.prevent="finishRename(name)"
             @keydown.esc.prevent="cancelRename()"
             @blur="finishRename(name)"
           />
-          <span v-else whitespace-nowrap>
+          <span v-else class="whitespace-nowrap">
             {{ name }}
           </span>
 
@@ -193,26 +182,18 @@ function onDragEnd() {
             :class="active === name && 'active-close'"
             @click.stop="removeTab(name)"
           >
-            <div i-ri:close-line text-3 />
+            <div class="i-ri:close-line text-3" />
           </button>
         </div>
       </div>
 
       <button
         v-if="!readonly"
-        class="tab-add"
-        mx1
-        flex
-        flex-center
-        rounded-sm
-        p1
-        text-secondary
-        hover:bg-mute
-        hover:text-base
+        class="tab-add mx1 flex flex-center rounded-sm p1 text-secondary hover:bg-mute hover:text-base"
         title="New file"
         @click="addTab"
       >
-        <div i-ri:add-line text-sm />
+        <div class="i-ri:add-line text-sm" />
       </button>
     </div>
 

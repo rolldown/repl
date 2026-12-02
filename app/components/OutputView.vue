@@ -10,8 +10,8 @@ const isLoading = computed(() => bundlerStatus.value === 'pending')
 </script>
 
 <template>
-  <div h-full flex flex-col>
-    <div flex items-center border-b border-base>
+  <div class="h-full flex flex-col">
+    <div class="flex items-center border-b border-base">
       <button
         class="view-tab"
         :class="activeTab === 'output' && 'tab-active'"
@@ -28,14 +28,14 @@ const isLoading = computed(() => bundlerStatus.value === 'pending')
       </button>
     </div>
 
-    <div min-h-0 flex-1>
-      <OutputContainer v-show="activeTab === 'output'" h-full />
+    <div class="min-h-0 flex-1">
+      <OutputContainer v-show="activeTab === 'output'" class="h-full" />
       <GraphContainer
         v-show="activeTab === 'graph'"
         :module-graph="bundlerOutput?.moduleGraph"
         :chunk-graph="bundlerOutput?.chunkGraph"
         :is-loading="isLoading"
-        h-full
+        class="h-full"
       />
     </div>
   </div>

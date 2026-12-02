@@ -31,24 +31,17 @@ function copyToClipboard() {
 </script>
 
 <template>
-  <div group relative>
+  <div class="group relative">
     <div v-if="highlighted" v-html="highlighted" />
 
     <button
       v-if="clipboard.isSupported.value"
       title="Copy to clipboard"
-      absolute
-      right-0
-      top-0
-      nav-button
-      bg-base
-      p2
-      op0
-      group-hover:op100
+      class="absolute right-0 top-0 nav-button bg-base p2 op0 group-hover:op100"
       @click="copyToClipboard"
     >
-      <div v-if="clipboard.copied.value" i-ri:check-line />
-      <div v-else i-ri:clipboard-line />
+      <div v-if="clipboard.copied.value" class="i-ri:check-line" />
+      <div v-else class="i-ri:clipboard-line" />
     </button>
   </div>
 </template>
