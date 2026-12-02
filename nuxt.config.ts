@@ -1,12 +1,17 @@
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
+const title = 'Rolldown REPL'
+const description = 'Rolldown REPL'
+const url = 'https://repl.rolldown.rs/'
+
 const crossOriginHeaders = {
   'Cross-Origin-Embedder-Policy': 'require-corp',
   'Cross-Origin-Opener-Policy': 'same-origin',
 }
 
 export default defineNuxtConfig({
+  ssr: false,
   modules: [
     '@unocss/nuxt',
     '@vueuse/nuxt',
@@ -65,7 +70,24 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
+      title,
+      htmlAttrs: {
+        lang: 'en',
+      },
+      meta: [
+        { name: 'description', content: description },
+        { property: 'og:title', content: title },
+        { property: 'og:description', content: description },
+        { property: 'og:url', content: url },
+        { name: 'twitter:title', content: title },
+        { name: 'twitter:description', content: description },
+      ],
       link: [
+        {
+          rel: 'icon',
+          type: 'image/svg+xml',
+          href: '/rolldown-bracketless.svg',
+        },
         {
           rel: 'preconnect',
           href: 'https://fonts.googleapis.com',
