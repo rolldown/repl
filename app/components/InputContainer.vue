@@ -7,7 +7,6 @@ import {
   activeFile,
   CONFIG_FILES,
   configTemplate,
-  currentVersion,
   files,
   PACKAGE_JSON_FILES,
   packageJsonTemplate,
@@ -37,7 +36,7 @@ function renameTab(oldName: string, newName: string) {
   files.value = new Map(
     Array.from(files.value.entries()).map(([key, value]) => {
       if (key === oldName) {
-        value.rename(newName)
+        value.filename = newName
         // Apply template if renamed to a config file and currently empty
         if (CONFIG_FILES.includes(newName) && !value.code.trim()) {
           value.code = configTemplate
@@ -54,7 +53,6 @@ function renameTab(oldName: string, newName: string) {
 }
 
 function removeTab(name: string) {
-  files.value.get(name)?.dispose()
   files.value.delete(name)
 }
 
@@ -91,10 +89,7 @@ function setEntry(name: string) {
       <template #default="{ value }">
         <CodeEditor
           :model-value="files.get(value)!.code"
-          :model="files.get(value)!.model"
-          :uri="files.get(value)!.uri"
-          :rolldown-version="currentVersion"
-          input
+          :path="value"
           h-full
           min-h-0
           w-full

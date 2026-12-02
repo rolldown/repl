@@ -1,12 +1,9 @@
+import * as monaco from 'monaco-editor'
 import { importJsdelivr, resolveDefault } from '~/composables/imports'
-import { defineNuxtPlugin } from '#app'
-import { useMonaco } from '#imports'
 import type { BuiltInParserName, Plugin } from 'prettier'
 import type { MonacoLanguage } from '~/composables/source-file'
 
-export default defineNuxtPlugin(async () => {
-  const monaco: typeof import('monaco-editor') = await useMonaco()
-
+export function setupFormatter() {
   monaco.languages.registerDocumentFormattingEditProvider(
     (
       [
@@ -81,7 +78,7 @@ export default defineNuxtPlugin(async () => {
       },
     },
   )
-})
+}
 
 function loadPrettierPlugins(plugins: string[]): Promise<Plugin[]> {
   return Promise.all(

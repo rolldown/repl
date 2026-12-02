@@ -209,9 +209,6 @@ importers:
       monaco-editor:
         specifier: ^0.58.0
         version: 0.58.0
-      monaco-editor-auto-typings:
-        specifier: ^0.4.6
-        version: 0.4.6(monaco-editor@0.58.0)
       nuxt:
         specifier: ^4.7.1
         version: 4.7.1(fab6dedf8fe8ffea8b0f2205ce315718)
@@ -267,9 +264,6 @@ importers:
       nuxt-explicit-imports:
         specifier: ^0.1.0
         version: 0.1.0(@nuxt/schema@4.7.1)(@oxc-project/types@0.160.0)(acorn@8.19.0)(confbox@0.3.2)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(jiti@2.7.0)(nuxt@4.7.1(fab6dedf8fe8ffea8b0f2205ce315718))(rolldown@1.3.4)(rollup@4.69.2)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.69.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.113.0(cssnano@9.9.0(postcss@8.5.34))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.11))))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.113.0(cssnano@9.9.0(postcss@8.5.34))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.11)))
-      nuxt-monaco-editor:
-        specifier: ^1.5.0
-        version: 1.5.0(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(monaco-editor@0.58.0)(oxc-parser@0.153.0)(rolldown@1.3.4)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.69.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.113.0(cssnano@9.9.0(postcss@8.5.34))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.11))))
       prettier:
         specifier: ^3.10.1
         version: 3.10.1
@@ -5130,11 +5124,6 @@ packages:
   module-replacements@3.4.0:
     resolution: {integrity: sha512-NKBNFM/uAUvSs+LOYfSly4EwrC9bgMoFuEnqNNjcDb910W+5IgS2KMB2ERLm5YZZm7R187jx1dMA9pOPvqbSbw==}
 
-  monaco-editor-auto-typings@0.4.6:
-    resolution: {integrity: sha512-yN6yP2oQJkpyZtUyi5qT9AjZLILrTZWOFny7Km2yNiPMPqOWq/znkTS4b5Yk1sHumSaLJUw5m1EPKiopRqtEpA==}
-    peerDependencies:
-      monaco-editor: '*'
-
   monaco-editor@0.58.0:
     resolution: {integrity: sha512-Lj5hlfT4zdM5GSG9VxTHslWnwibGBvO6d9Mq/+9zmb1CkTZnib4+uAZUKl1zg+tMHRgY2OGax6hHKZNBtldR1g==}
 
@@ -5247,11 +5236,6 @@ packages:
     hasBin: true
     peerDependencies:
       nuxt: ^4.0.0
-
-  nuxt-monaco-editor@1.5.0:
-    resolution: {integrity: sha512-dRQ27sJXQkPmI6hm4ZR3tYVzeiVIiJxCFCQOi+LP9wszDFveJxwhI+nfMn2aC6hu7irJlV/W0FkAEViP4m6QBA==}
-    peerDependencies:
-      monaco-editor: '>=0.56.0'
 
   nuxt@4.7.1:
     resolution: {integrity: sha512-VcXdf665AufKXfoNY3wnomAqi764KHL5zMYkTyeBLgrjI6tTW7mKfbiBsDuqg8wIrS51H4jkQnQzddtNzhWuYA==}
@@ -11600,10 +11584,6 @@ snapshots:
 
   module-replacements@3.4.0: {}
 
-  monaco-editor-auto-typings@0.4.6(monaco-editor@0.58.0):
-    dependencies:
-      monaco-editor: 0.58.0
-
   monaco-editor@0.58.0:
     dependencies:
       '@vscode/diff': 0.0.2-145
@@ -11821,23 +11801,6 @@ snapshots:
       - unplugin
       - vite
       - webpack
-
-  nuxt-monaco-editor@1.5.0(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(monaco-editor@0.58.0)(oxc-parser@0.153.0)(rolldown@1.3.4)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.69.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.113.0(cssnano@9.9.0(postcss@8.5.34))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.11)))):
-    dependencies:
-      '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.153.0)(rolldown@1.3.4)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.69.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.113.0(cssnano@9.9.0(postcss@8.5.34))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.34)(sharp@0.35.5(@types/node@26.6.11))))
-      defu: 6.1.7
-      monaco-editor: 0.58.0
-    transitivePeerDependencies:
-      - '@nuxt/schema'
-      - confbox
-      - dotenv
-      - giget
-      - jiti
-      - magic-string
-      - mlly
-      - oxc-parser
-      - rolldown
-      - unplugin
 
   nuxt@4.7.1(fab6dedf8fe8ffea8b0f2205ce315718):
     dependencies:

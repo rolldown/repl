@@ -1,111 +1,84 @@
 <script lang="ts" setup>
-import { computedWithControl } from '@vueuse/core'
-import * as monaco from 'monaco-editor'
 import {
-  AutoTypings,
-  JsDelivrSourceResolver,
-  LocalStorageCache,
-} from 'monaco-editor-auto-typings/custom-editor'
-import { computed, markRaw, ref, shallowRef, useTemplateRef, watch } from 'vue'
+  computed,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  useTemplateRef,
+  watch,
+} from 'vue'
 import Loading from '~/components/Loading.vue'
+import { loadMonaco } from '~/monaco'
 import { getSharedMonacoOptions } from '~/utils/monaco'
+import type * as Monaco from 'monaco-editor'
 import type { MonacoLanguage } from '~/composables/source-file'
 
 const modelValue = defineModel<string>({ default: '' })
 const props = withDefaults(
   defineProps<{
     language?: MonacoLanguage
-    options?: monaco.editor.IStandaloneEditorConstructionOptions
-    model?: monaco.editor.ITextModel
+    /** File name of a source file. Without it the editor owns its model. */
+    path?: string
     readonly?: boolean
-    rolldownVersion?: string
   }>(),
   {
     language: () => 'plaintext',
-    options: () => ({}),
+    path: undefined,
   },
 )
 
 const isLoading = ref(true)
-const editorRef = shallowRef<monaco.editor.IStandaloneCodeEditor>()
 const editorElement = useTemplateRef<HTMLDivElement>('editorElement')
 
-let editor: monaco.editor.IStandaloneCodeEditor
+let editor: Monaco.editor.IStandaloneCodeEditor | undefined
+let ownModel: Monaco.editor.ITextModel | undefined
+let isUnmounted = false
 
 const options = computed(() => ({
   ...getSharedMonacoOptions(),
   fontSize: 13,
   fontLigatures: true,
   readOnly: props.readonly,
-  ...props.options,
 }))
 watch(options, () => editor?.updateOptions(options.value))
 
 watch(modelValue, () => {
-  if (
-    model.value.getValue() !== modelValue.value &&
-    !model.value.isDisposed()
-  ) {
-    model.value.setValue(modelValue.value)
+  const model = editor?.getModel()
+  if (model && model.getValue() !== modelValue.value) {
+    model.setValue(modelValue.value)
   }
 })
 
-const model = computedWithControl(
-  () => [props.model, props.language],
-  () => {
-    return (
-      props.model ||
-      markRaw(monaco.editor.createModel(modelValue.value, props.language))
-    )
-  },
-)
-watch(model, () => {
-  editor?.setModel(model.value)
-  modelValue.value = model.value.getValue()
-})
+onMounted(async () => {
+  const monaco = await loadMonaco()
+  if (isUnmounted) return
 
-watch(editorElement, (newValue, oldValue) => {
-  if (!newValue || oldValue) return
+  const getModel = () =>
+    props.path
+      ? monaco.ensureFileModel(props.path, modelValue.value)
+      : (ownModel ||= monaco.editor.createModel(
+          modelValue.value,
+          props.language,
+        ))
 
-  editor = monaco.editor.create(newValue, options.value)
-  editorRef.value = editor
-  editor.layout()
-  editor.setModel(model.value)
-  editor.onDidChangeModelContent(() => {
-    modelValue.value = editor.getValue()
+  editor = monaco.editor.create(editorElement.value!, {
+    ...options.value,
+    model: getModel(),
   })
+  editor.onDidChangeModelContent(() => {
+    modelValue.value = editor!.getValue()
+  })
+  watch(
+    () => props.path,
+    () => editor!.setModel(getModel()),
+  )
   isLoading.value = false
-  if (!props.readonly) {
-    const resolver = new JsDelivrSourceResolver()
-    const original = resolver.resolveSourceFile
-    resolver.resolveSourceFile = function (packageName, version, filePath) {
-      filePath = filePath
-        .replaceAll('.d.cts.d.ts', '.d.cts')
-        .replaceAll('.cjs.d.ts', '.d.cts')
-        .replaceAll('.d.mts.d.ts', '.d.mts')
-        .replaceAll('.mjs.d.ts', '.d.mts')
-      return original.call(this, packageName, version, filePath)
-    }
-    AutoTypings.create(editor, {
-      sourceCache: new LocalStorageCache(),
-      fileRootPath: props.model ? monaco.Uri.file('/').path : undefined,
-      sourceResolver: resolver,
-      preloadPackages: true,
-      versions: props.rolldownVersion
-        ? {
-            rolldown: props.rolldownVersion,
-          }
-        : undefined,
-      monaco,
-    })
-  }
 })
 
-defineExpose({
-  /**
-   * Monaco editor instance
-   */
-  $editor: editorRef,
+onBeforeUnmount(() => {
+  isUnmounted = true
+  editor?.dispose()
+  ownModel?.dispose()
 })
 </script>
 

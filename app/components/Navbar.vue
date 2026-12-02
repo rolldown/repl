@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import * as monaco from 'monaco-editor'
 import NpmStatus from '~/components/NpmStatus.vue'
 import { isDark, toggleDark } from '~/composables/dark'
 import { useRolldownVersions } from '~/composables/version'
@@ -35,10 +34,6 @@ function resetState() {
       'Are you sure you want to reset the code and config to their default values?',
     )
   ) {
-    monaco!.editor.getModels().forEach((model) => {
-      if (model.uri.authority === 'model') return
-      model.dispose()
-    })
     currentVersion.value = 'latest'
     files.value = defaultFiles()
     activeFile.value = DEFAULT_ENTRY

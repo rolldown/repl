@@ -1,10 +1,7 @@
+import * as monaco from 'monaco-editor'
 import { activeFile, files } from '~/state/bundler'
-import { defineNuxtPlugin } from '#app'
-import { useMonaco } from '#imports'
 
-export default defineNuxtPlugin(async () => {
-  const monaco: typeof import('monaco-editor') = await useMonaco()
-
+export function setupLanguages() {
   monaco.json.jsonDefaults.setDiagnosticsOptions({
     allowComments: true,
     enableSchemaRequest: true,
@@ -51,4 +48,4 @@ export default defineNuxtPlugin(async () => {
       return true
     },
   })
-})
+}

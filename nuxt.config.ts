@@ -10,7 +10,6 @@ export default defineNuxtConfig({
   modules: [
     '@unocss/nuxt',
     '@vueuse/nuxt',
-    'nuxt-monaco-editor',
     '@nuxtjs/plausible',
     'nuxt-explicit-imports',
   ],

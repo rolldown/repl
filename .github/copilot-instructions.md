@@ -63,7 +63,6 @@ ALWAYS run through these validation scenarios after making changes:
   app.vue         - Main application layout
 /server/api       - Nitro API routes
 /public           - Static assets (rolldown-bracketless.svg, rolldown-dark.svg, rolldown-light.svg)
-/patches          - pnpm patches (nuxt-monaco-editor.patch)
 nuxt.config.ts    - Nuxt configuration
 package.json      - Dependencies and scripts
 eslint.config.js  - ESLint configuration (@sxzz/eslint-config)
@@ -130,7 +129,6 @@ The project uses several key dependencies:
 - `@rolldown/browser`: The core Rolldown bundler for browser
 - `monaco-editor`: Code editor component
 - `@shikijs/monaco`: Syntax highlighting integration
-- `nuxt-monaco-editor`: Nuxt module for Monaco Editor (patched version)
 - `@vueuse/core`: Vue composition utilities
 - `@unocss/nuxt`: Atomic CSS framework
 
