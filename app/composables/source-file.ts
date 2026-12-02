@@ -32,14 +32,7 @@ export interface SourceFile {
 export type SourceFileMap = Map<string, SourceFile>
 
 export type MonacoLanguage =
-  | 'javascript'
-  | 'typescript'
-  | 'json'
-  | 'html'
-  | 'vue'
-  | 'css'
-  | 'yaml'
-  | 'plaintext'
+  'javascript' | 'typescript' | 'json' | 'html' | 'css' | 'yaml' | 'plaintext'
 
 export const ExtMap: Record<string, MonacoLanguage> = {
   '.ts': 'typescript',
@@ -53,7 +46,6 @@ export const ExtMap: Record<string, MonacoLanguage> = {
   '.jsx': 'javascript',
 
   '.json': 'json',
-  '.vue': 'vue',
   '.css': 'css',
   '.html': 'html',
   '.txt': 'plaintext',

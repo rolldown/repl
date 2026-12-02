@@ -39,7 +39,6 @@ globalThis.MonacoEnvironment = {
 }
 
 export function setupMonaco() {
-  monaco.languages.register({ id: 'vue' })
   const highlighter = createHighlighterCoreSync({
     themes: [themeDark, themeLight],
     langs: shikiLangs,

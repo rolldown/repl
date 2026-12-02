@@ -12,7 +12,6 @@ export function setupFormatter() {
         'json',
         'html',
         'css',
-        'vue',
         'yaml',
       ] satisfies MonacoLanguage[]
     ).map((language) => ({ language, exclusive: true })),
@@ -40,13 +39,9 @@ export function setupFormatter() {
             parser = language
             pluginIds = ['postcss']
             break
-          case 'vue':
           case 'html':
             pluginIds = ['html']
             parser = language
-            if (language === 'vue') {
-              pluginIds.push('estree', 'babel', 'typescript')
-            }
             break
           case 'markdown':
           case 'yaml':
