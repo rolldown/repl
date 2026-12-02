@@ -14,15 +14,17 @@ export async function downloadAndExtract(
     }
   }
 
-  const shortName = name.startsWith('@') ? name.split('/')[1] : name
+  const shortName = name.startsWith('@') ? name.split('/', 2)[1] : name
   const tarballUrl = `https://registry.npmjs.org/${name}/-/${shortName}-${version}.tgz`
 
   const res = await fetch(tarballUrl)
   if (!res.ok) throw new Error(`Failed to download ${key}: ${res.statusText}`)
   if (!res.body) throw new Error(`No response body for ${key}`)
 
-  const { createGzipDecoder, unpackTar } = await import('modern-tar')
-  const entries = await unpackTar(res.body.pipeThrough(createGzipDecoder()))
+  const { unpackTar } = await import('modern-tar')
+  const entries = await unpackTar(
+    res.body.pipeThrough(new DecompressionStream('gzip')),
+  )
 
   const decoder = new TextDecoder()
   const files: Record<string, string> = {}

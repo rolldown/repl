@@ -1,6 +1,5 @@
-if (import.meta.client) {
-  await useMonaco()
-}
+import { computed, ref } from 'vue'
+import { useSourceFile, type SourceFileMap } from '~/composables/source-file'
 
 export const codeTemplate = 'export const foo = 42'
 export const configTemplate = `import { defineConfig } from 'rolldown'

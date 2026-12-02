@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import * as monaco from 'monaco-editor'
+import NpmStatus from '~/components/NpmStatus.vue'
+import { isDark, toggleDark } from '~/composables/dark'
+import { useRolldownVersions } from '~/composables/version'
 import {
   activeFile,
   CONFIG_FILES,
@@ -11,7 +14,6 @@ import {
   timeCost,
 } from '~/state/bundler'
 import { handleDownloadProject } from '~/utils/download'
-import { isDark, toggleDark } from '#imports'
 import type { Project } from '@stackblitz/sdk'
 
 const { data: rolldownVersions } = await useRolldownVersions()

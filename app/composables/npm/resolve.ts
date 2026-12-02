@@ -1,10 +1,11 @@
+const EXACT_VERSION_RE = /^\d+\.\d+\.\d+$/
 const versionCache = new Map<string, string>()
 
 export async function resolveVersion(
   name: string,
   specifier: string,
 ): Promise<string> {
-  if (/^\d+\.\d+\.\d+$/.test(specifier)) {
+  if (EXACT_VERSION_RE.test(specifier)) {
     return specifier
   }
 

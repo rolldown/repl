@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import CodeEditor from '~/components/CodeEditor.vue'
+import Tabs from '~/components/Tabs.vue'
+import { useSourceFile } from '~/composables/source-file'
 import {
   activeFile,
   CONFIG_FILES,

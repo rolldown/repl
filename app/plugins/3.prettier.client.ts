@@ -1,4 +1,8 @@
+import { importJsdelivr, resolveDefault } from '~/composables/imports'
+import { defineNuxtPlugin } from '#app'
+import { useMonaco } from '#imports'
 import type { BuiltInParserName, Plugin } from 'prettier'
+import type { MonacoLanguage } from '~/composables/source-file'
 
 export default defineNuxtPlugin(async () => {
   const monaco: typeof import('monaco-editor') = await useMonaco()

@@ -1,10 +1,14 @@
 <script lang="ts" setup>
+import { computedWithControl } from '@vueuse/core'
 import * as monaco from 'monaco-editor'
 import {
   AutoTypings,
   JsDelivrSourceResolver,
   LocalStorageCache,
 } from 'monaco-editor-auto-typings/custom-editor'
+import { computed, markRaw, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import Loading from '~/components/Loading.vue'
+import { getSharedMonacoOptions } from '~/utils/monaco'
 import type { MonacoLanguage } from '~/composables/source-file'
 
 const modelValue = defineModel<string>({ default: '' })

@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { useClipboard } from '@vueuse/core'
 import ansis from 'ansis'
 import { createHighlighterCoreSync, createJavaScriptRegexEngine } from 'shiki'
 import vitesseDark from 'shiki/themes/vitesse-black.mjs'
 import vitesseLight from 'shiki/themes/vitesse-light.mjs'
+import { computed } from 'vue'
+import { isDark } from '~/composables/dark'
 
 const props = defineProps<{ source: string }>()
 

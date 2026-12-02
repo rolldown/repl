@@ -1,3 +1,6 @@
+import { eventHandler, getQuery, getRouterParam } from 'h3'
+import { CDN_URL, jsdelivrEsm, rewriteBareImports } from '#server/utils/cdn'
+
 // Serves `@napi-rs/wasm-runtime` source files with their bare imports
 // rewritten, so the `@emnapi/*` copy it loads internally can be pinned (via
 // the `core` and `runtime` query params) to the exact versions the requested
@@ -9,9 +12,8 @@
 const VERSION_RE = /^[\w.^~-]+$/
 
 function pinned(name: string, version: unknown): string {
-  return typeof version === 'string' && VERSION_RE.test(version)
-    ? jsdelivrEsm(`${name}@${version}`)
-    : jsdelivrEsm(name)
+  const isValid = typeof version === 'string' && VERSION_RE.test(version)
+  return jsdelivrEsm(isValid ? `${name}@${version}` : name)
 }
 
 export default eventHandler(async (evt) => {

@@ -1,3 +1,5 @@
+import { ref } from 'vue'
+
 /**
  * Composable to use Mermaid for diagram rendering
  * Uses dynamic import to lazy load mermaid from npm package

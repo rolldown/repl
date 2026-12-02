@@ -1,3 +1,4 @@
+import { computed, ref, shallowRef } from 'vue'
 import { files } from '~/state/bundler'
 import type { InstallProgress } from '~/composables/npm/types'
 

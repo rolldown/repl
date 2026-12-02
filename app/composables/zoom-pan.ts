@@ -1,4 +1,5 @@
-import type { Ref } from 'vue'
+import { useEventListener } from '@vueuse/core'
+import { computed, ref, type Ref } from 'vue'
 
 const ZOOM_IN_FACTOR = 1.1
 const ZOOM_OUT_FACTOR = 0.9

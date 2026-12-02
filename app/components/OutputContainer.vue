@@ -1,6 +1,14 @@
 <script setup lang="ts">
-import { build } from '~/composables/bundler'
+import { useDebounce, useEventListener } from '@vueuse/core'
+import { computed, ref, watch } from 'vue'
+import CodeEditor from '~/components/CodeEditor.vue'
+import Loading from '~/components/Loading.vue'
+import LogViewer from '~/components/LogViewer.vue'
+import Tabs from '~/components/Tabs.vue'
+import { build, type TransformResult } from '~/composables/bundler'
+import { isFirefox, isSafari } from '~/composables/constants'
 import { installDependencies } from '~/composables/npm'
+import { useRolldownVersions } from '~/composables/version'
 import {
   CONFIG_FILES,
   currentVersion,
@@ -10,6 +18,9 @@ import {
 } from '~/state/bundler'
 import { npmVfsFiles, userDependencies } from '~/state/npm'
 import { bundlerError, bundlerOutput, bundlerStatus } from '~/state/output'
+import { useAsyncData, useRuntimeConfig } from '#app'
+
+const ROLLDOWN_SUBPATH_RE = /^rolldown\//
 
 const runtimeConfig = useRuntimeConfig()
 
@@ -75,7 +86,7 @@ const { data, status, error, refresh } = useAsyncData(
         cwd: '/',
         output: { format: 'cjs' },
         write: false,
-        external: ['rolldown', /^rolldown\//],
+        external: ['rolldown', ROLLDOWN_SUBPATH_RE],
         transform: {
           define: { 'import.meta': 'importMeta' },
         },

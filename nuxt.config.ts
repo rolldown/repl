@@ -12,7 +12,14 @@ export default defineNuxtConfig({
     '@vueuse/nuxt',
     'nuxt-monaco-editor',
     '@nuxtjs/plausible',
+    'nuxt-explicit-imports',
   ],
+  future: {
+    compatibilityVersion: 5,
+  },
+  explicitImports: {
+    mode: 'strict',
+  },
   plausible: {
     domain: 'repl.rolldown.rs',
     apiHost: 'https://evt.sxzz.dev',

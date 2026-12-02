@@ -1,4 +1,10 @@
 <script setup lang="ts">
+import InputContainer from '~/components/InputContainer.vue'
+import Loading from '~/components/Loading.vue'
+import Navbar from '~/components/Navbar.vue'
+import OutputView from '~/components/OutputView.vue'
+import { useHeadSafe, useSeoMeta } from '#app'
+import { ClientOnly } from '#components'
 import { openFreshRepl, urlStateError } from './state/url-error'
 
 const title = 'Rolldown REPL'

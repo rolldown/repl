@@ -1,3 +1,6 @@
+import { watchEffect } from 'vue'
+import { useSourceFileFromJSON } from '~/composables/source-file'
+import { atou, utoa } from '~/utils/url'
 import { currentVersion, defaultFiles, files } from './bundler'
 import { STORAGE_PREFIX } from './constants'
 import { urlStateError } from './url-error'
@@ -62,7 +65,7 @@ export function initUrlState() {
   loadStateFromHash()
 
   // Listen for hash changes (browser back/forward)
-  globalThis.addEventListener('hashchange', loadStateFromHash)
+  addEventListener('hashchange', loadStateFromHash)
 
   // serialize state to url
   watchEffect(() => {

@@ -122,7 +122,7 @@ export async function build(
   )
 
   // Build module graph from collected module information
-  for (const [moduleId, info] of moduleInfoMap.entries()) {
+  for (const [moduleId, info] of moduleInfoMap) {
     moduleMap.set(moduleId, {
       id: moduleId,
       imports: info.importedIds,

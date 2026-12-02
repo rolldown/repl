@@ -1,3 +1,5 @@
+import { shallowRef } from 'vue'
+
 export const urlStateError = shallowRef<string | null>(null)
 
 export function openFreshRepl() {

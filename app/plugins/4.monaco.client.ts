@@ -1,4 +1,6 @@
 import { activeFile, files } from '~/state/bundler'
+import { defineNuxtPlugin } from '#app'
+import { useMonaco } from '#imports'
 
 export default defineNuxtPlugin(async () => {
   const monaco: typeof import('monaco-editor') = await useMonaco()

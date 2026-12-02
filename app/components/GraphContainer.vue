@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+import Loading from '~/components/Loading.vue'
 import {
   generateChunkGraphMermaid,
   generateModuleGraphMermaid,
 } from '~/composables/graph-mermaid'
+import { useMermaid } from '~/composables/mermaid'
+import { useZoomPan } from '~/composables/zoom-pan'
 import type { ChunkNode, ModuleNode } from '~/composables/bundler'
 
 const props = defineProps<{

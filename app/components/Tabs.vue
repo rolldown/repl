@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref, useTemplateRef } from 'vue'
+import { nextTick, ref, useTemplateRef, watch } from 'vue'
 
 const { tabs, readonly } = defineProps<{
   tabs: string[]
@@ -14,8 +14,8 @@ const emit = defineEmits<{
 }>()
 
 const active = defineModel<string>({
-  default(props: { tabs: string[] }) {
-    return props.tabs[0]
+  default(props: Record<string, unknown>) {
+    return (props.tabs as string[])[0]!
   },
 })
 

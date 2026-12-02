@@ -1,6 +1,6 @@
 import * as monaco from 'monaco-editor'
 import { extname } from 'pathe'
-import type { Raw } from 'vue'
+import { markRaw, type Raw } from 'vue'
 
 export function useSourceFile(
   filename: string,

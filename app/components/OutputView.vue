@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue'
+import GraphContainer from '~/components/GraphContainer.vue'
+import OutputContainer from '~/components/OutputContainer.vue'
 import { bundlerOutput, bundlerStatus } from '~/state/output'
 
 const activeTab = ref<'output' | 'graph'>('output')

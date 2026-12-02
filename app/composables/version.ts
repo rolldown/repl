@@ -1,4 +1,5 @@
-import { greaterOrEqual, parse } from 'std-semver'
+import { isGreaterThanOrEqual } from 'verkit'
+import { useAsyncData } from '#app'
 
 interface VersionInfo {
   latest: string
@@ -11,14 +12,7 @@ export async function getRolldownVersions(): Promise<VersionInfo> {
   )
   const versions = Object.keys(response.versions)
     .toReversed()
-    .filter((v) =>
-      greaterOrEqual(parse(v), {
-        major: 1,
-        minor: 0,
-        patch: 0,
-        prerelease: ['rc'],
-      }),
-    )
+    .filter((v) => isGreaterThanOrEqual(v, '1.0.0-rc'))
   return {
     latest: response['dist-tags'].latest,
     versions,

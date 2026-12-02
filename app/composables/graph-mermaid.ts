@@ -1,5 +1,7 @@
 import type { ChunkNode, ModuleNode } from './bundler'
 
+const LEADING_SLASH_RE = /^\//
+
 /**
  * Generates Mermaid flowchart definition from module graph
  */
@@ -18,7 +20,7 @@ export function generateModuleGraphMermaid(modules: ModuleNode[]): string {
   // Add nodes
   for (const module of modules) {
     const nodeId = safeId(module.id)
-    const label = module.id.replace(/^\//, '') // Remove leading slash
+    const label = module.id.replace(LEADING_SLASH_RE, '') // Remove leading slash
     if (module.isEntry) {
       lines.push(
         `  ${nodeId}[["${label} (entry)"]]`,

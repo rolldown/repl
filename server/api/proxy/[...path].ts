@@ -1,3 +1,7 @@
+import { eventHandler, getRouterParam } from 'h3'
+import { defineCachedFunction } from 'nitropack/runtime'
+import { CDN_URL, jsdelivrEsm, rewriteBareImports } from '#server/utils/cdn'
+
 // Bare specifiers that show up in `@rolldown/browser`'s published files. The
 // browser cannot resolve them, so each one is pointed at a CDN ESM build.
 //
@@ -22,6 +26,8 @@ const CDN_MODULES = [
 // Last `@napi-rs/wasm-runtime` whose `@emnapi/*` peers stay on 1.x. Builds
 // that predate the emnapi 2.x switch must not float past it.
 const EMNAPI_1_WASM_RUNTIME = '1.1.6'
+
+const EMNAPI_1_RANGE_RE = /^[\^~]?[01]\./
 
 type RuntimeDeps = Record<string, string> | undefined
 
@@ -52,7 +58,7 @@ const getRuntimeDeps = defineCachedFunction(
 function cdnRewrites(deps: RuntimeDeps): Map<string, string> {
   const rewrites = new Map(CDN_MODULES.map((m) => [m, jsdelivrEsm(m)]))
   const emnapiRuntime = deps?.['@emnapi/runtime'] ?? ''
-  if (emnapiRuntime && !/^[\^~]?[01]\./.test(emnapiRuntime)) {
+  if (emnapiRuntime && !EMNAPI_1_RANGE_RE.test(emnapiRuntime)) {
     const emnapiCore = deps?.['@emnapi/core'] ?? emnapiRuntime
     const wasmRuntime = deps?.['@napi-rs/wasm-runtime'] ?? '^1.2.1'
     const pin = `?core=${emnapiCore}&runtime=${emnapiRuntime}`
@@ -138,6 +144,8 @@ export default eventHandler(async (evt) => {
       `const __wasmUrl = ${wasmUrl}`,
     )
     .replaceAll(
+      // Split so that the server bundler does not rewrite `import.meta` here.
+      // eslint-disable-next-line unicorn/no-useless-template-literals
       `const __wasmUrl = new URL('./rolldown-binding.wasm32-wasi.wasm', ${'import.meta'}.url).href`,
       `const __wasmUrl = ${wasmUrl}`,
     )

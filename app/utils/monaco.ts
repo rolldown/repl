@@ -1,5 +1,6 @@
 import themeDark from 'shiki/themes/dark-plus.mjs'
 import themeLight from 'shiki/themes/light-plus.mjs'
+import { isDark } from '~/composables/dark'
 import type * as monaco from 'monaco-editor'
 
 export function getSharedMonacoOptions(): monaco.editor.IStandaloneEditorConstructionOptions {
