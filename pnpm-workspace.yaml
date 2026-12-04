@@ -3,6 +3,24 @@ minimumReleaseAgeExclude:
   - '@rolldown/browser@1.4.0'
   - mermaid@12.4.1
   - vite@8.4.1
+  - '@iconify-json/vscode-icons@1.2.104'
+  - '@void/deploy-cloudflare@1.13.1'
+  - '@void/deploy-core@1.13.1'
+  - '@void/edge@1.13.1'
+  - '@void/isr@1.13.1'
+  - '@void/platform@1.13.1'
+  - '@vue/compiler-core@3.5.47'
+  - '@vue/compiler-dom@3.5.47'
+  - '@vue/compiler-sfc@3.5.47'
+  - '@vue/compiler-ssr@3.5.47'
+  - '@vue/reactivity@3.5.47'
+  - '@vue/runtime-core@3.5.47'
+  - '@vue/runtime-dom@3.5.47'
+  - '@vue/server-renderer@3.5.47'
+  - '@vue/shared@3.5.47'
+  - prettier@3.10.2
+  - void@1.13.1
+  - vue@3.5.47
 trustPolicy: no-downgrade
 trustPolicyIgnoreAfter: 604800 # 7 days
 trustPolicyExcludePrune: true
