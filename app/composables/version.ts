@@ -1,4 +1,4 @@
-import { isGreaterThanOrEqual } from 'verkit'
+import { compareReversed, isGreaterThanOrEqual } from 'verkit'
 import { useAsyncData } from '#app'
 
 interface VersionInfo {
@@ -11,8 +11,8 @@ export async function getRolldownVersions(): Promise<VersionInfo> {
     (r) => r.json(),
   )
   const versions = Object.keys(response.versions)
-    .toReversed()
     .filter((v) => isGreaterThanOrEqual(v, '1.0.0-rc'))
+    .toSorted(compareReversed)
   return {
     latest: response['dist-tags'].latest,
     versions,
